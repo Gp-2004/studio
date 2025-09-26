@@ -60,6 +60,31 @@ function ShippingClientPage() {
   const total = book.price + SHIPPING_COST;
 
   const handlePlaceOrder = () => {
+    // In a real app, this would be an API call.
+    // Here we'll simulate it and save to session storage.
+    const newOrder = {
+      id: `ORD-${Math.random().toString(36).substr(2, 5).toUpperCase()}`,
+      book: {
+        title: book.title,
+        author: book.author,
+        imageId: book.imageId,
+      },
+      orderDate: format(new Date(), 'MMMM d, yyyy'),
+      deliveryDate: deliveryDate ? format(deliveryDate, 'MMMM d, yyyy') : 'N/A',
+      status: 'Order Placed' as const,
+      progress: 25,
+      statusUpdates: [
+        { status: 'Delivered', date: `Est. ${deliveryDate ? format(deliveryDate, 'MMM d') : ''}`, icon: CheckCircle, color: 'text-gray-500', active: false },
+        { status: 'Out for Delivery', date: `Est. ${deliveryDate ? format(new Date(deliveryDate.getTime() - 86400000), 'MMM d') : ''}`, icon: 'Truck', color: 'text-gray-500', active: false },
+        { status: 'Shipped', date: 'Pending', icon: 'PackageCheck', color: 'text-gray-500', active: false },
+        { status: 'Order Placed', date: format(new Date(), 'MMMM d, yyyy'), icon: 'Home', color: 'text-muted-foreground', active: true },
+      ],
+    };
+
+    const existingOrders = JSON.parse(sessionStorage.getItem('userOrders') || '[]');
+    sessionStorage.setItem('userOrders', JSON.stringify([newOrder, ...existingOrders]));
+
+
     toast({
       title: 'Order Placed!',
       description: 'Your book is on its way.',
