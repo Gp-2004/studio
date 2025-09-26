@@ -62,6 +62,17 @@ type Order = {
     }[];
 }
 
+const getIconFromString = (iconName: string): StatusIconType => {
+    switch (iconName) {
+        case 'Home': return Home;
+        case 'PackageCheck': return PackageCheck;
+        case 'Truck': return Truck;
+        case 'CheckCircle': return CheckCircle;
+        default: return Hourglass;
+    }
+}
+
+
 const defaultOrders: Order[] = [
     {
       id: 'ORD-001',
@@ -112,9 +123,7 @@ export default function OrdersPage() {
                 ...order,
                 statusUpdates: order.statusUpdates.map((update: any) => ({
                     ...update,
-                    icon: update.status === 'Order Placed' ? Home :
-                          update.status === 'Shipped' ? PackageCheck :
-                          update.status === 'Out for Delivery' ? Truck : CheckCircle
+                    icon: getIconFromString(update.icon)
                 }))
             }));
             setOrders(parsedOrders);

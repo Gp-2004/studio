@@ -74,7 +74,7 @@ function ShippingClientPage() {
       status: 'Order Placed' as const,
       progress: 25,
       statusUpdates: [
-        { status: 'Delivered', date: `Est. ${deliveryDate ? format(deliveryDate, 'MMM d') : ''}`, icon: CheckCircle, color: 'text-gray-500', active: false },
+        { status: 'Delivered', date: `Est. ${deliveryDate ? format(deliveryDate, 'MMM d') : ''}`, icon: 'CheckCircle', color: 'text-gray-500', active: false },
         { status: 'Out for Delivery', date: `Est. ${deliveryDate ? format(new Date(deliveryDate.getTime() - 86400000), 'MMM d') : ''}`, icon: 'Truck', color: 'text-gray-500', active: false },
         { status: 'Shipped', date: 'Pending', icon: 'PackageCheck', color: 'text-gray-500', active: false },
         { status: 'Order Placed', date: format(new Date(), 'MMMM d, yyyy'), icon: 'Home', color: 'text-muted-foreground', active: true },
