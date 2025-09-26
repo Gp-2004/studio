@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import { useState, FormEvent, useEffect, useRef } from 'react';
 import { AppShell } from '@/components/app-shell';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -9,8 +9,9 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
-import { Search, Send } from 'lucide-react';
+import { Loader2, Search, Send } from 'lucide-react';
 import Link from 'next/link';
+import { generateChatReply } from '@/ai/flows/generate-chat-reply';
 
 const conversations = [
   {
@@ -35,16 +36,19 @@ const conversations = [
 
 const initialMessages = [
   {
-    from: 'other',
+    from: 'other' as const,
     text: 'Hi! I saw you listed "Introduction to Algorithms". Is it still available?',
   },
-  { from: 'me', text: 'Hey Jane! Yes, it is.' },
-  { from: 'other', text: 'Awesome! Is the price negotiable?' },
+  { from: 'me' as const, text: 'Hey Jane! Yes, it is.' },
+  { from: 'other' as const, text: 'Awesome! Is the price negotiable?' },
   {
-    from: 'me',
+    from: 'me' as const,
     text: "I could do $55. It's in perfect condition, no highlighting or notes.",
   },
-  { from: 'other', text: 'That sounds fair. Can we meet up tomorrow on campus?' },
+  {
+    from: 'other' as const,
+    text: 'That sounds fair. Can we meet up tomorrow on campus?',
+  },
 ];
 
 type Message = {
@@ -55,13 +59,49 @@ type Message = {
 export default function MessagesPage() {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [newMessage, setNewMessage] = useState('');
+  const [isReplying, setIsReplying] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  const handleSendMessage = (e: FormEvent) => {
+  const scrollToBottom = () => {
+    if (scrollAreaRef.current) {
+      const viewport = scrollAreaRef.current.querySelector('div');
+      if (viewport) {
+        viewport.scrollTop = viewport.scrollHeight;
+      }
+    }
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSendMessage = async (e: FormEvent) => {
     e.preventDefault();
-    if (newMessage.trim() === '') return;
+    if (newMessage.trim() === '' || isReplying) return;
 
-    setMessages([...messages, { from: 'me', text: newMessage }]);
+    const userMessage: Message = { from: 'me', text: newMessage };
+    const updatedMessages = [...messages, userMessage];
+    setMessages(updatedMessages);
     setNewMessage('');
+    setIsReplying(true);
+
+    try {
+      // Simulate typing delay
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+
+      const result = await generateChatReply({ history: updatedMessages });
+      const replyMessage: Message = { from: 'other', text: result.reply };
+      setMessages((prevMessages) => [...prevMessages, replyMessage]);
+    } catch (error) {
+      console.error('Failed to get reply:', error);
+      const errorMessage: Message = {
+        from: 'other',
+        text: 'Sorry, I am having trouble responding right now.',
+      };
+      setMessages((prevMessages) => [...prevMessages, errorMessage]);
+    } finally {
+      setIsReplying(false);
+    }
   };
 
   return (
@@ -143,7 +183,7 @@ export default function MessagesPage() {
               <p className="text-sm text-muted-foreground">Online</p>
             </div>
           </CardHeader>
-          <ScrollArea className="flex-grow p-4 space-y-4">
+          <ScrollArea className="flex-grow p-4 space-y-4" ref={scrollAreaRef}>
             {messages.map((msg, index) => (
               <div
                 key={index}
@@ -174,6 +214,21 @@ export default function MessagesPage() {
                 </div>
               </div>
             ))}
+            {isReplying && (
+              <div className="flex items-end gap-2 justify-start">
+                <Avatar className="h-8 w-8">
+                  <AvatarImage
+                    src={
+                      PlaceHolderImages.find((p) => p.id === 'user-avatar-2')
+                        ?.imageUrl
+                    }
+                  />
+                </Avatar>
+                <div className="max-w-xs md:max-w-md rounded-lg px-4 py-2 bg-muted rounded-bl-none">
+                  <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                </div>
+              </div>
+            )}
           </ScrollArea>
           <div className="p-4 border-t">
             <form className="relative" onSubmit={handleSendMessage}>
@@ -182,11 +237,13 @@ export default function MessagesPage() {
                 className="pr-12 h-12"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
+                disabled={isReplying}
               />
               <Button
                 type="submit"
                 size="icon"
                 className="absolute top-1/2 right-2 -translate-y-1/2 bg-accent text-accent-foreground hover:bg-accent/90"
+                disabled={isReplying}
               >
                 <Send className="h-5 w-5" />
               </Button>

@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/book-suggestion-based-on-profile.ts';
 import '@/ai/flows/find-book-matches.ts';
+import '@/ai/flows/generate-chat-reply.ts';
