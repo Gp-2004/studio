@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, FormEvent } from 'react';
 import { format } from 'date-fns';
 import { AppShell } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
@@ -23,9 +23,38 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export default function RequestBookPage() {
+  const { toast } = useToast();
+  const [name, setName] = useState('');
+  const [department, setDepartment] = useState('');
+  const [studentId, setStudentId] = useState('');
   const [date, setDate] = useState<Date>();
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [isbn, setIsbn] = useState('');
+  const [notes, setNotes] = useState('');
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    // Here you would typically send the data to your backend.
+    // For this prototype, we'll just show a success message.
+    toast({
+      title: 'Request Submitted!',
+      description: `We've broadcasted your request for "${title}". We'll notify you when a match is found.`,
+    });
+
+    // Reset form
+    setName('');
+    setDepartment('');
+    setStudentId('');
+    setDate(undefined);
+    setTitle('');
+    setAuthor('');
+    setIsbn('');
+    setNotes('');
+  };
 
   return (
     <AppShell>
@@ -41,24 +70,42 @@ export default function RequestBookPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <CardTitle className="text-xl font-headline mt-4 border-b pb-2">
                 Your Details
               </CardTitle>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="name">Full Name</Label>
-                  <Input id="name" placeholder="e.g., Alex Johnson" />
+                  <Input
+                    id="name"
+                    placeholder="e.g., Alex Johnson"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="department">Department / Major</Label>
-                  <Input id="department" placeholder="e.g., Computer Science" />
+                  <Input
+                    id="department"
+                    placeholder="e.g., Computer Science"
+                    value={department}
+                    onChange={(e) => setDepartment(e.target.value)}
+                    required
+                  />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="student-id">Student ID</Label>
-                  <Input id="student-id" placeholder="e.g., 12345678" />
+                  <Input
+                    id="student-id"
+                    placeholder="e.g., 12345678"
+                    value={studentId}
+                    onChange={(e) => setStudentId(e.target.value)}
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="needed-by">Date Needed</Label>
@@ -95,17 +142,31 @@ export default function RequestBookPage() {
                   <Input
                     id="title"
                     placeholder="e.g., Introduction to Algorithms"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    required
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="author">Author</Label>
-                  <Input id="author" placeholder="e.g., Thomas H. Cormen" />
+                  <Input
+                    id="author"
+                    placeholder="e.g., Thomas H. Cormen"
+                    value={author}
+                    onChange={(e) => setAuthor(e.target.value)}
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="isbn">ISBN (Optional)</Label>
-                  <Input id="isbn" placeholder="e.g., 978-0262033848" />
+                  <Input
+                    id="isbn"
+                    placeholder="e.g., 978-0262033848"
+                    value={isbn}
+                    onChange={(e) => setIsbn(e.target.value)}
+                  />
                 </div>
               </div>
               <div className="space-y-2">
@@ -114,6 +175,8 @@ export default function RequestBookPage() {
                   id="notes"
                   placeholder="e.g., 'Any edition is fine', 'Need it for an exam on Friday'"
                   rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
                 />
               </div>
               <div className="flex justify-end">
