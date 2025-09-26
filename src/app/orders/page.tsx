@@ -15,11 +15,29 @@ import {
   Truck,
   PackageCheck,
   Home,
+  Hourglass,
 } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
+
+type Status = 'Delivered' | 'In Transit' | 'Shipped' | 'Order Placed';
+
+const statusIcons: Record<Status, React.ElementType> = {
+  Delivered: CheckCircle,
+  'In Transit': Truck,
+  Shipped: PackageCheck,
+  'Order Placed': Home,
+};
+
+const statusColors: Record<Status, string> = {
+  Delivered: 'text-green-500',
+  'In Transit': 'text-blue-500',
+  Shipped: 'text-primary',
+  'Order Placed': 'text-muted-foreground',
+};
+
 
 const orders = [
   {
@@ -31,13 +49,31 @@ const orders = [
     },
     orderDate: 'July 28, 2024',
     deliveryDate: 'August 2, 2024',
-    status: 'Delivered',
+    status: 'Delivered' as Status,
     progress: 100,
     statusUpdates: [
-      { status: 'Delivered', date: 'July 31, 2024', icon: CheckCircle, color: 'text-green-500' },
-      { status: 'Out for Delivery', date: 'July 31, 2024', icon: Truck, color: 'text-blue-500' },
-      { status: 'Shipped', date: 'July 29, 2024', icon: PackageCheck, color: 'text-primary' },
-      { status: 'Order Placed', date: 'July 28, 2024', icon: Home, color: 'text-muted-foreground' },
+      { status: 'Delivered', date: 'July 31, 2024', icon: CheckCircle, color: 'text-green-500', active: true },
+      { status: 'Out for Delivery', date: 'July 31, 2024', icon: Truck, color: 'text-blue-500', active: true },
+      { status: 'Shipped', date: 'July 29, 2024', icon: PackageCheck, color: 'text-primary', active: true },
+      { status: 'Order Placed', date: 'July 28, 2024', icon: Home, color: 'text-muted-foreground', active: true },
+    ],
+  },
+  {
+    id: 'ORD-002',
+    book: {
+      title: 'Astrophysics for People in a Hurry',
+      author: 'Neil deGrasse Tyson',
+      imageId: 'book-4',
+    },
+    orderDate: 'August 1, 2024',
+    deliveryDate: 'August 5, 2024',
+    status: 'In Transit' as Status,
+    progress: 66,
+    statusUpdates: [
+        { status: 'Delivered', date: 'Est. Aug 5', icon: CheckCircle, color: 'text-gray-500', active: false },
+        { status: 'Out for Delivery', date: 'Est. Aug 4', icon: Truck, color: 'text-gray-500', active: false },
+        { status: 'Shipped', date: 'August 2, 2024', icon: PackageCheck, color: 'text-primary', active: true },
+        { status: 'Order Placed', date: 'August 1, 2024', icon: Home, color: 'text-muted-foreground', active: true },
     ],
   },
 ];
@@ -61,6 +97,7 @@ export default function OrdersPage() {
             const bookImage = PlaceHolderImages.find(
               (p) => p.id === order.book.imageId
             );
+            const StatusIcon = statusIcons[order.status] || Hourglass;
             return (
               <Card key={order.id}>
                 <CardHeader className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -78,8 +115,8 @@ export default function OrdersPage() {
                   </div>
                   <div>
                     <CardDescription>Status</CardDescription>
-                    <CardTitle className="text-base font-bold text-primary flex items-center">
-                      <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
+                    <CardTitle className={`text-base font-bold ${statusColors[order.status]} flex items-center`}>
+                       <StatusIcon className={`h-4 w-4 mr-2`} />
                       {order.status}
                     </CardTitle>
                   </div>
@@ -108,7 +145,7 @@ export default function OrdersPage() {
                     <Progress value={order.progress} className="h-2" />
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                       {order.statusUpdates.map((update, index) => (
-                        <div key={index} className={`flex items-start gap-2 ${order.progress >= ((4-index-1)/3) * 100 ? 'opacity-100' : 'opacity-40'}`}>
+                        <div key={index} className={`flex items-start gap-2 ${update.active ? 'opacity-100' : 'opacity-40'}`}>
                           <update.icon className={`h-6 w-6 mt-1 flex-shrink-0 ${update.color}`} />
                           <div>
                             <p className="font-medium">{update.status}</p>
