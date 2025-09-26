@@ -21,6 +21,12 @@ const user = {
   preferences:
     'Sci-Fi novels, Programming textbooks (Python, Rust), and historical non-fiction.',
   avatarId: 'user-avatar-1',
+  address: {
+    street: '123 University Ave',
+    city: 'Studentville',
+    state: 'CA',
+    zip: '90210',
+  },
 };
 
 export default function ProfilePage() {
@@ -86,6 +92,41 @@ export default function ProfilePage() {
               </div>
               <div className="flex justify-end">
                 <Button>Save Changes</Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-headline">
+              Shipping Information
+            </CardTitle>
+            <CardDescription>
+              Your address for book deliveries.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="street">Street Address</Label>
+                <Input id="street" defaultValue={user.address.street} />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div className="space-y-2 sm:col-span-1">
+                  <Label htmlFor="city">City</Label>
+                  <Input id="city" defaultValue={user.address.city} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="state">State</Label>
+                  <Input id="state" defaultValue={user.address.state} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="zip">Zip Code</Label>
+                  <Input id="zip" defaultValue={user.address.zip} />
+                </div>
+              </div>
+              <div className="flex justify-end">
+                <Button>Save Address</Button>
               </div>
             </form>
           </CardContent>

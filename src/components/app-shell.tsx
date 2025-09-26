@@ -8,6 +8,7 @@ import {
   Home,
   Library,
   MessageSquare,
+  Package,
   PlusCircle,
   Repeat,
   User,
@@ -74,6 +75,14 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
                 <SidebarMenuButton tooltip="My Matches">
                   <Repeat />
                   My Matches
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <Link href="/orders" className="w-full">
+                <SidebarMenuButton tooltip="My Orders">
+                  <Package />
+                  My Orders
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>

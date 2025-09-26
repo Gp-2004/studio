@@ -11,7 +11,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { MessageSquare, User } from 'lucide-react';
+import { Package, User } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 
@@ -76,7 +76,7 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
                   <p className="text-4xl font-bold font-headline text-primary">
                     ${book.price.toFixed(2)}
                   </p>
-                  <p className="text-sm text-muted-foreground">or best offer</p>
+                  <p className="text-sm text-muted-foreground">plus shipping</p>
                 </div>
               </div>
             </CardHeader>
@@ -84,9 +84,12 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
               <Button
                 size="lg"
                 className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+                asChild
               >
-                <MessageSquare className="mr-2 h-5 w-5" />
-                Message Seller
+                <Link href="/shipping">
+                  <Package className="mr-2 h-5 w-5" />
+                  Buy & Ship
+                </Link>
               </Button>
             </CardContent>
           </Card>
