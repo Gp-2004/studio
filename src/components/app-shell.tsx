@@ -58,47 +58,56 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/dashboard" tooltip="Dashboard">
-                <Home />
-                Dashboard
-              </SidebarMenuButton>
+              <Link href="/dashboard" passHref legacyBehavior>
+                <SidebarMenuButton tooltip="Dashboard">
+                  <Home />
+                  Dashboard
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/matches" tooltip="My Matches">
-                <Repeat />
-                My Matches
-              </SidebarMenuButton>
+              <Link href="/matches" passHref legacyBehavior>
+                <SidebarMenuButton tooltip="My Matches">
+                  <Repeat />
+                  My Matches
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/wishlist" tooltip="Wishlist">
-                <Heart />
-                Wishlist
-              </SidebarMenuButton>
+              <Link href="/wishlist" passHref legacyBehavior>
+                <SidebarMenuButton tooltip="Wishlist">
+                  <Heart />
+                  Wishlist
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/messages" tooltip="Messages">
-                <MessageSquare />
-                Messages
-              </SidebarMenuButton>
+              <Link href="/messages" passHref legacyBehavior>
+                <SidebarMenuButton tooltip="Messages">
+                  <MessageSquare />
+                  Messages
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/suggestions" tooltip="Suggestions">
-                <Book />
-                Suggestions
-              </SidebarMenuButton>
+              <Link href="/suggestions" passHref legacyBehavior>
+                <SidebarMenuButton tooltip="Suggestions">
+                  <Book />
+                  Suggestions
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton
-                href="/list-book"
-                className="bg-primary text-primary-foreground hover:bg-primary/90"
-              >
-                <PlusCircle />
-                List a Book
-              </SidebarMenuButton>
+              <Link href="/list-book" passHref legacyBehavior>
+                <SidebarMenuButton className="bg-primary text-primary-foreground hover:bg-primary/90">
+                  <PlusCircle />
+                  List a Book
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
