@@ -31,10 +31,10 @@ const MatchSchema = z.object({
   seller: SellerSchema.describe('The user offering the book.'),
 });
 
-export const FindBookMatchesInputSchema = z.object({});
+const FindBookMatchesInputSchema = z.object({});
 export type FindBookMatchesInput = z.infer<typeof FindBookMatchesInputSchema>;
 
-export const FindBookMatchesOutputSchema = z.object({
+const FindBookMatchesOutputSchema = z.object({
   matches: z.array(MatchSchema).describe('A list of potential book matches.'),
 });
 export type FindBookMatchesOutput = z.infer<typeof FindBookMatchesOutputSchema>;
