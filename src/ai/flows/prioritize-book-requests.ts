@@ -82,18 +82,7 @@ const prioritizeBookRequestsFlow = ai.defineFlow(
     outputSchema: PrioritizeBookRequestsOutputSchema,
   },
   async (input) => {
-     // In a real app, this data would come from a database.
-     // For now, we are simulating it.
-    const MOCK_INPUT = {
-      bookTitle: "Introduction to Algorithms",
-      author: "T. Cormen",
-      requests: [
-        { requesterName: "Charlie Davis", requestDate: "2024-07-20" },
-        { requesterName: "Alice Williams", requestDate: "2024-07-18" },
-        { requesterName: "Bob Miller", requestDate: "2024-07-22" },
-      ]
-    };
-    const { output } = await prompt(MOCK_INPUT);
+    const { output } = await prompt(input);
     return output!;
   }
 );

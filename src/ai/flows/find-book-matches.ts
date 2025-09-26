@@ -87,6 +87,7 @@ const prompt = ai.definePrompt({
 
   Your generated output must be a valid JSON object following the provided schema.
   - To create a valid match, you must find the seller of the book from the 'All Users' list and use their details.
+  - The ID of the match should be a unique number for each match.
   `,
 });
 
@@ -97,29 +98,7 @@ const findBookMatchesFlow = ai.defineFlow(
     outputSchema: FindBookMatchesOutputSchema,
   },
   async (input) => {
-    // In a real app, this data would come from a database.
-    // For now, we are simulating it.
-    const MOCK_INPUT = {
-      myUserId: 'user-1',
-      myWishlist: [
-        { id: 'wishlist-1', bookId: '2', title: 'Introduction to Algorithms', author: 'T. Cormen' },
-        { id: 'wishlist-2', bookId: '5', title: 'A Brief History of Time', author: 'Stephen Hawking' }
-      ],
-      myTradeableBooks: [
-        { id: '1', title: 'Organic Chemistry', author: 'Paula Yurkanis Bruice', imageId: 'book-1' }
-      ],
-      allAvailableBooks: [
-        { id: '2', title: 'Introduction to Algorithms', author: 'T. Cormen', imageId: 'book-2', sellerId: 'user-2' },
-        { id: '5', title: 'A Brief History of Time', author: 'Stephen Hawking', imageId: 'book-5', sellerId: 'user-3' }
-      ],
-      allUsers: [
-        { id: 'user-1', name: 'Alex Johnson', avatarId: 'user-avatar-1', wishlistBookIds: ['2', '5']},
-        { id: 'user-2', name: 'Jane Doe', avatarId: 'user-avatar-2', wishlistBookIds: ['1']},
-        { id: 'user-3', name: 'John Smith', avatarId: 'user-avatar-3', wishlistBookIds: []}
-      ]
-    };
-
-    const { output } = await prompt(MOCK_INPUT);
+    const { output } = await prompt(input);
     return output!;
   }
 );

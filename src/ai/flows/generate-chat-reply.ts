@@ -43,8 +43,7 @@ const prompt = ai.definePrompt({
 
   Here is the conversation history so far:
   {{#each history}}
-  {{#if from.me}}Alex: {{text}}{{/if}}
-  {{#if from.other}}Jane: {{text}}{{/if}}
+    {{#if (eq from 'me')}}Alex: {{text}}{{else}}Jane: {{text}}{{/if}}
   {{/each}}
 
   Based on this history, generate a natural, brief, and relevant reply from Jane's perspective.
@@ -58,15 +57,7 @@ const generateChatReplyFlow = ai.defineFlow(
     outputSchema: GenerateChatReplyOutputSchema,
   },
   async (input) => {
-    const { output } = await prompt({
-      history: input.history.map((message) => ({
-        ...message,
-        from: {
-          me: message.from === 'me',
-          other: message.from === 'other',
-        },
-      })),
-    });
+    const { output } = await prompt(input);
     return output!;
   }
 );

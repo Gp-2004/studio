@@ -30,13 +30,26 @@ export default function MatchesPage() {
       try {
         // This input would be dynamically generated based on the logged-in user
         // and data from a database in a real application.
-        const result = await findBookMatches({
+        const mockInput = {
           myUserId: 'user-1',
-          myWishlist: [], // This would be fetched from user data
-          myTradeableBooks: [], // This would be fetched from user data
-          allAvailableBooks: [], // This would be fetched from a database
-          allUsers: [], // This would be fetched from a database
-        });
+          myWishlist: [
+            { id: 'wishlist-1', bookId: '2', title: 'Introduction to Algorithms', author: 'T. Cormen' },
+            { id: 'wishlist-2', bookId: '5', title: 'A Brief History of Time', author: 'Stephen Hawking' }
+          ],
+          myTradeableBooks: [
+            { id: '1', title: 'Organic Chemistry', author: 'Paula Yurkanis Bruice', imageId: 'book-1' }
+          ],
+          allAvailableBooks: [
+            { id: '2', title: 'Introduction to Algorithms', author: 'T. Cormen', imageId: 'book-2', sellerId: 'user-2' },
+            { id: '5', title: 'A Brief History of Time', author: 'Stephen Hawking', imageId: 'book-5', sellerId: 'user-3' }
+          ],
+          allUsers: [
+            { id: 'user-1', name: 'Alex Johnson', avatarId: 'user-avatar-1', wishlistBookIds: ['2', '5']},
+            { id: 'user-2', name: 'Jane Doe', avatarId: 'user-avatar-2', wishlistBookIds: ['1']},
+            { id: 'user-3', name: 'John Smith', avatarId: 'user-avatar-3', wishlistBookIds: []}
+          ]
+        };
+        const result = await findBookMatches(mockInput);
         setMatches(result.matches);
       } catch (error) {
         console.error('Failed to get matches:', error);

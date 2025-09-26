@@ -33,12 +33,16 @@ export default function LibraryQueuePage() {
     const fetchQueue = async () => {
       setIsLoading(true);
       try {
-        // In a real app, this data would be fetched for relevant books.
-        const result = await prioritizeBookRequests({
-          bookTitle: '',
-          author: '',
-          requests: [],
-        });
+        const mockInput = {
+          bookTitle: 'Introduction to Algorithms',
+          author: 'T. Cormen',
+          requests: [
+            { requesterName: 'Charlie Davis', requestDate: '2024-07-20' },
+            { requesterName: 'Alice Williams', requestDate: '2024-07-18' },
+            { requesterName: 'Bob Miller', requestDate: '2024-07-22' },
+          ],
+        };
+        const result = await prioritizeBookRequests(mockInput);
         setQueues(result.prioritizedQueues);
       } catch (error) {
         console.error('Failed to get library queue:', error);
