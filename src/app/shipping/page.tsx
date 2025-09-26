@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, use } from 'react';
 import Link from 'next/link';
 import { useSearchParams, notFound } from 'next/navigation';
 import { AppShell } from '@/components/app-shell';
@@ -44,7 +44,7 @@ const SHIPPING_COST = 5.0;
 
 export default function ShippingPage() {
   const { toast } = useToast();
-  const searchParams = useSearchParams();
+  const searchParams = use(Promise.resolve(useSearchParams()));
   const bookId = searchParams.get('bookId');
   const book = books.find((b) => b.id === bookId);
 

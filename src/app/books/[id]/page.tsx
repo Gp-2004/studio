@@ -17,10 +17,12 @@ import { Package, User } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { books } from '@/lib/books';
-import { notFound } from 'next/navigation';
+import { notFound, useSearchParams } from 'next/navigation';
+import { use } from 'react';
 
 export default function BookDetailPage({ params }: { params: { id: string } }) {
-  const book = books.find((b) => b.id === params.id);
+  const resolvedParams = use(Promise.resolve(params));
+  const book = books.find((b) => b.id === resolvedParams.id);
 
   if (!book) {
     notFound();
