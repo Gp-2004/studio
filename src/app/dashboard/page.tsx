@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { AppShell } from '@/components/app-shell';
 import {
@@ -11,6 +13,9 @@ import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { Search } from 'lucide-react';
 
 // Mock data
 const books = [
@@ -21,6 +26,7 @@ const books = [
     price: 25.0,
     condition: 'Used - Good',
     imageId: 'book-1',
+    isbn: '978-0123456789',
   },
   {
     id: '2',
@@ -29,6 +35,7 @@ const books = [
     price: 60.0,
     condition: 'New',
     imageId: 'book-2',
+    isbn: '978-0262033848',
   },
   {
     id: '3',
@@ -37,6 +44,7 @@ const books = [
     price: 15.0,
     condition: 'Used - Worn',
     imageId: 'book-3',
+    isbn: '978-0618640157',
   },
   {
     id: '4',
@@ -45,6 +53,7 @@ const books = [
     price: 12.5,
     condition: 'Like New',
     imageId: 'book-4',
+    isbn: '978-0393609394',
   },
   {
     id: '5',
@@ -53,6 +62,7 @@ const books = [
     price: 10.0,
     condition: 'Used - Good',
     imageId: 'book-5',
+    isbn: '978-0553380163',
   },
   {
     id: '6',
@@ -61,19 +71,40 @@ const books = [
     price: 85.0,
     condition: 'Like New',
     imageId: 'book-6',
+    isbn: '978-1285741550',
   },
 ];
 
 export default function DashboardPage() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredBooks = books.filter(
+    (book) =>
+      book.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      book.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      book.isbn.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
-    <AppShell>
-      <div className="flex items-center justify-between mb-6">
+    <AppShell onSearchChange={setSearchQuery}>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
         <h1 className="text-3xl font-headline font-bold">Available Books</h1>
-        {/* Filters can go here */}
+        <div className="relative w-full sm:max-w-xs">
+          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Input
+            type="search"
+            placeholder="Search books..."
+            className="w-full appearance-none bg-background pl-8"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-        {books.map((book) => {
-          const bookImage = PlaceHolderImages.find((p) => p.id === book.imageId);
+        {filteredBooks.map((book) => {
+          const bookImage = PlaceHolderImages.find(
+            (p) => p.id === book.imageId
+          );
           return (
             <Card
               key={book.id}

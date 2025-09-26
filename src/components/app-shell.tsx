@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {
   Book,
   BookMarked,
+  Heart,
   Home,
   MessageSquare,
   PlusCircle,
@@ -37,9 +38,10 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type AppShellProps = {
   children: ReactNode;
+  onSearchChange?: (query: string) => void;
 };
 
-export function AppShell({ children }: AppShellProps) {
+export function AppShell({ children, onSearchChange }: AppShellProps) {
   const userAvatar = PlaceHolderImages.find((p) => p.id === 'user-avatar-1');
 
   return (
@@ -65,6 +67,12 @@ export function AppShell({ children }: AppShellProps) {
               <SidebarMenuButton href="/matches" tooltip="My Matches">
                 <Repeat />
                 My Matches
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton href="/wishlist" tooltip="Wishlist">
+                <Heart />
+                Wishlist
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
@@ -99,16 +107,23 @@ export function AppShell({ children }: AppShellProps) {
         <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6 sticky top-0 z-30">
           <SidebarTrigger className="md:hidden" />
           <div className="w-full flex-1">
-            <form>
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search books by title, author, ISBN..."
-                  className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
-                />
-              </div>
-            </form>
+            {onSearchChange && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                }}
+              >
+                <div className="relative">
+                  <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    type="search"
+                    placeholder="Search books by title, author, ISBN..."
+                    className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
+                    onChange={(e) => onSearchChange(e.target.value)}
+                  />
+                </div>
+              </form>
+            )}
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
