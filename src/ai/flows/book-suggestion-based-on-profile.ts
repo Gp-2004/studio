@@ -22,9 +22,15 @@ export type SuggestBooksBasedOnProfileInput = z.infer<
   typeof SuggestBooksBasedOnProfileInputSchema
 >;
 
+const SuggestedBookSchema = z.object({
+  title: z.string().describe('The title of the suggested book.'),
+  author: z.string().describe('The author of the suggested book.'),
+  reason: z.string().describe('A brief reason why this book is recommended for the student.'),
+});
+
 const SuggestBooksBasedOnProfileOutputSchema = z.object({
   suggestedBooks: z
-    .string()
+    .array(SuggestedBookSchema)
     .describe(
       'A list of book titles relevant to the student based on their courses and preferences.'
     ),
@@ -43,14 +49,12 @@ const prompt = ai.definePrompt({
   name: 'suggestBooksBasedOnProfilePrompt',
   input: {schema: SuggestBooksBasedOnProfileInputSchema},
   output: {schema: SuggestBooksBasedOnProfileOutputSchema},
-  prompt: `You are a helpful assistant that suggests books to students based on their courses and preferences.
+  prompt: `You are a helpful assistant that suggests books to students based on their courses and preferences to help them find academic and leisure books quickly.
 
-  Suggest books that are relevant to the student's courses and align with their stated preferences.
+  Suggest 3 to 5 books that are relevant to the student's courses and align with their stated preferences. For each book, provide a title, author, and a short reason for the recommendation.
 
   Courses: {{{courses}}}
-  Preferences: {{{preferences}}}
-
-  Suggested Books:`,
+  Preferences: {{{preferences}}}`,
 });
 
 const suggestBooksBasedOnProfileFlow = ai.defineFlow(
