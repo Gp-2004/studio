@@ -62,8 +62,8 @@ const prompt = ai.definePrompt({
   - "Organic Chemistry" by Paula Yurkanis Bruice (ID: 1, imageId: 'book-1')
 
   All Available Books from other users:
-  1. Book ID: 2, Title: "Introduction to Algorithms", Author: "T. Cormen", Seller ID: user-2 (Jane Doe, avatarId: 'user-avatar-2'). This user's wishlist includes "Organic Chemistry".
-  2. Book ID: 5, Title: "A Brief History of Time", Author: "Stephen Hawking", Seller ID: user-3 (John Smith, avatarId: 'user-avatar-3'). This user does not have a wishlist, they only want to sell.
+  1. Book ID: 2, Title: "Introduction to Algorithms", Author: "T. Cormen", imageId: "book-2", Seller ID: user-2 (Jane Doe, avatarId: 'user-avatar-2'). This user's wishlist includes "Organic Chemistry".
+  2. Book ID: 5, Title: "A Brief History of Time", Author: "Stephen Hawking", imageId: "book-5", Seller ID: user-3 (John Smith, avatarId: 'user-avatar-3'). This user does not have a wishlist, they only want to sell.
 
   Based on this data, generate matches.
   - A 'trade' match occurs when I want a book they have, and they want a book I have.
