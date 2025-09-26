@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { AppShell } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
@@ -21,14 +22,14 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
-import { Calendar as CalendarIcon } from 'lucide-react';
+import { Calendar as CalendarIcon, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
-import Link from 'next/link';
-import { ToastAction } from '@/components/ui/toast';
+import { findBookRequestMatches } from '@/ai/flows/find-book-request-matches';
 
 export default function RequestBookPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [name, setName] = useState('');
   const [department, setDepartment] = useState('');
   const [studentId, setStudentId] = useState('');
@@ -37,30 +38,26 @@ export default function RequestBookPage() {
   const [author, setAuthor] = useState('');
   const [isbn, setIsbn] = useState('');
   const [notes, setNotes] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the data to your backend.
-    // For this prototype, we'll just show a success message.
-    toast({
-      title: 'Request Submitted!',
-      description: `We've broadcasted your request for "${title}". We'll notify you when a match is found.`,
-      action: (
-        <ToastAction altText="See Matches" asChild>
-          <Link href="/matches">See Matches</Link>
-        </ToastAction>
-      ),
-    });
+    setIsSubmitting(true);
 
-    // Reset form
-    setName('');
-    setDepartment('');
-    setStudentId('');
-    setDate(undefined);
-    setTitle('');
-    setAuthor('');
-    setIsbn('');
-    setNotes('');
+    try {
+      const result = await findBookRequestMatches({ requestedBookTitle: title });
+      // Store result in session storage to pass to the next page
+      sessionStorage.setItem('bookRequestMatches', JSON.stringify(result));
+      router.push('/request-book/matches');
+    } catch (error) {
+      console.error('Failed to find matches:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not process your book request at this time.',
+      });
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -72,8 +69,8 @@ export default function RequestBookPage() {
               Request a Book
             </CardTitle>
             <CardDescription>
-              Need a book urgently? Fill out the form below and we'll notify
-              users who might have it.
+              Need a book urgently? Fill out the form below and we'll search
+              for available copies.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -187,8 +184,11 @@ export default function RequestBookPage() {
                 />
               </div>
               <div className="flex justify-end">
-                <Button type="submit" size="lg">
-                  Submit Request
+                <Button type="submit" size="lg" disabled={isSubmitting}>
+                  {isSubmitting && (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  )}
+                  Find My Book
                 </Button>
               </div>
             </form>
