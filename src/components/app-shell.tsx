@@ -58,7 +58,7 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <Link href="/dashboard" passHref legacyBehavior>
+              <Link href="/dashboard" className="w-full">
                 <SidebarMenuButton tooltip="Dashboard">
                   <Home />
                   Dashboard
@@ -66,7 +66,7 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <Link href="/matches" passHref legacyBehavior>
+              <Link href="/matches" className="w-full">
                 <SidebarMenuButton tooltip="My Matches">
                   <Repeat />
                   My Matches
@@ -74,7 +74,7 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <Link href="/wishlist" passHref legacyBehavior>
+              <Link href="/wishlist" className="w-full">
                 <SidebarMenuButton tooltip="Wishlist">
                   <Heart />
                   Wishlist
@@ -82,7 +82,7 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <Link href="/messages" passHref legacyBehavior>
+              <Link href="/messages" className="w-full">
                 <SidebarMenuButton tooltip="Messages">
                   <MessageSquare />
                   Messages
@@ -90,7 +90,7 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <Link href="/suggestions" passHref legacyBehavior>
+              <Link href="/suggestions" className="w-full">
                 <SidebarMenuButton tooltip="Suggestions">
                   <Book />
                   Suggestions
@@ -102,7 +102,7 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <Link href="/list-book" passHref legacyBehavior>
+              <Link href="/list-book" className="w-full">
                 <SidebarMenuButton className="bg-primary text-primary-foreground hover:bg-primary/90">
                   <PlusCircle />
                   List a Book
