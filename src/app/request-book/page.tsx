@@ -24,6 +24,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
+import { ToastAction } from '@/components/ui/toast';
 
 export default function RequestBookPage() {
   const { toast } = useToast();
@@ -43,6 +45,11 @@ export default function RequestBookPage() {
     toast({
       title: 'Request Submitted!',
       description: `We've broadcasted your request for "${title}". We'll notify you when a match is found.`,
+      action: (
+        <ToastAction altText="See Matches" asChild>
+          <Link href="/matches">See Matches</Link>
+        </ToastAction>
+      ),
     });
 
     // Reset form
