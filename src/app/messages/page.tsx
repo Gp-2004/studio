@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, FormEvent } from 'react';
 import { AppShell } from '@/components/app-shell';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -30,7 +33,7 @@ const conversations = [
   },
 ];
 
-const messages = [
+const initialMessages = [
   {
     from: 'other',
     text: 'Hi! I saw you listed "Introduction to Algorithms". Is it still available?',
@@ -44,7 +47,23 @@ const messages = [
   { from: 'other', text: 'That sounds fair. Can we meet up tomorrow on campus?' },
 ];
 
+type Message = {
+  from: 'me' | 'other';
+  text: string;
+};
+
 export default function MessagesPage() {
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [newMessage, setNewMessage] = useState('');
+
+  const handleSendMessage = (e: FormEvent) => {
+    e.preventDefault();
+    if (newMessage.trim() === '') return;
+
+    setMessages([...messages, { from: 'me', text: newMessage }]);
+    setNewMessage('');
+  };
+
   return (
     <AppShell>
       <div className="h-[calc(100vh-120px)] grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -157,8 +176,13 @@ export default function MessagesPage() {
             ))}
           </ScrollArea>
           <div className="p-4 border-t">
-            <form className="relative">
-              <Input placeholder="Type your message..." className="pr-12 h-12" />
+            <form className="relative" onSubmit={handleSendMessage}>
+              <Input
+                placeholder="Type your message..."
+                className="pr-12 h-12"
+                value={newMessage}
+                onChange={(e) => setNewMessage(e.target.value)}
+              />
               <Button
                 type="submit"
                 size="icon"
