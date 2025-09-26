@@ -6,6 +6,7 @@ import {
   BookPlus,
   Heart,
   Home,
+  Library,
   MessageSquare,
   PlusCircle,
   Repeat,
@@ -49,11 +50,13 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader className="p-4">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <BookMarked className="h-8 w-8 text-primary" />
-            <span className="text-xl font-headline font-semibold">
-              BookSwap
-            </span>
+          <Link href="/dashboard">
+            <div className="flex items-center gap-2">
+              <BookMarked className="h-8 w-8 text-primary" />
+              <span className="text-xl font-headline font-semibold">
+                BookSwap
+              </span>
+            </div>
           </Link>
         </SidebarHeader>
         <SidebarContent>
@@ -95,6 +98,14 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
                 <SidebarMenuButton tooltip="Suggestions">
                   <Book />
                   Suggestions
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <Link href="/library-queue" className="w-full">
+                <SidebarMenuButton tooltip="Library Queue">
+                  <Library />
+                  Library Queue
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
