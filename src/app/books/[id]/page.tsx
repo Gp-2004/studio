@@ -140,7 +140,7 @@ function BookDetailClientPage({ id }: { id: string }) {
 }
 
 export default function BookDetailPage({ params }: { params: { id: string } }) {
-  const resolvedParams = use(Promise.resolve(params));
+  const resolvedParams = use(params);
   return (
     <AppShell>
       <Suspense fallback={
