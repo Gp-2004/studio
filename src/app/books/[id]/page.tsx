@@ -4,7 +4,7 @@
 import React, { Suspense, use } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound, useSearchParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { AppShell } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
 import {
@@ -21,8 +21,8 @@ import { Package, User, Loader2 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { books } from '@/lib/books';
 
-function BookDetailClientPage({ params }: { params: { id: string } }) {
-  const book = books.find((b) => b.id === params.id);
+function BookDetailClientPage({ id }: { id: string }) {
+  const book = books.find((b) => b.id === id);
 
   if (!book) {
     notFound();
@@ -140,6 +140,7 @@ function BookDetailClientPage({ params }: { params: { id: string } }) {
 }
 
 export default function BookDetailPage({ params }: { params: { id: string } }) {
+  const resolvedParams = use(Promise.resolve(params));
   return (
     <AppShell>
       <Suspense fallback={
@@ -147,7 +148,7 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
             <Loader2 className="h-8 w-8 animate-spin" />
         </div>
       }>
-        <BookDetailClientPage params={params} />
+        <BookDetailClientPage id={resolvedParams.id} />
       </Suspense>
     </AppShell>
   );
