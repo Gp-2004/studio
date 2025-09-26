@@ -1,8 +1,8 @@
-
 'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams, notFound } from 'next/navigation';
 import { AppShell } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
 import {
@@ -29,14 +29,7 @@ import {
 } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-
-const book = {
-  id: '1',
-  title: 'Quantum Physics for Beginners',
-  author: 'Carl J. Pratt',
-  price: 25.0,
-  imageId: 'book-1',
-};
+import { books } from '@/lib/books';
 
 const user = {
   address: {
@@ -51,8 +44,17 @@ const SHIPPING_COST = 5.0;
 
 export default function ShippingPage() {
   const { toast } = useToast();
+  const searchParams = useSearchParams();
+  const bookId = searchParams.get('bookId');
+  const book = books.find((b) => b.id === bookId);
+
   const [deliveryDate, setDeliveryDate] = useState<Date>();
   const [isOrderPlaced, setIsOrderPlaced] = useState(false);
+
+  if (!book) {
+    return notFound();
+  }
+
   const bookImage = PlaceHolderImages.find((p) => p.id === book.imageId);
   const total = book.price + SHIPPING_COST;
 

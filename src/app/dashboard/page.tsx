@@ -16,64 +16,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
-
-// Mock data
-const books = [
-  {
-    id: '1',
-    title: 'Quantum Physics for Beginners',
-    author: 'Carl J. Pratt',
-    price: 25.0,
-    condition: 'Used - Good',
-    imageId: 'book-1',
-    isbn: '978-0123456789',
-  },
-  {
-    id: '2',
-    title: 'Introduction to Algorithms',
-    author: 'T. Cormen',
-    price: 60.0,
-    condition: 'New',
-    imageId: 'book-2',
-    isbn: '978-0262033848',
-  },
-  {
-    id: '3',
-    title: 'The Lord of the Rings',
-    author: 'J.R.R. Tolkien',
-    price: 15.0,
-    condition: 'Used - Worn',
-    imageId: 'book-3',
-    isbn: '978-0618640157',
-  },
-  {
-    id: '4',
-    title: 'Astrophysics for People in a Hurry',
-    author: 'Neil deGrasse Tyson',
-    price: 12.5,
-    condition: 'Like New',
-    imageId: 'book-4',
-    isbn: '978-0393609394',
-  },
-  {
-    id: '5',
-    title: 'A Brief History of Time',
-    author: 'Stephen Hawking',
-    price: 10.0,
-    condition: 'Used - Good',
-    imageId: 'book-5',
-    isbn: '978-0553380163',
-  },
-  {
-    id: '6',
-    title: 'Calculus: Early Transcendentals',
-    author: 'James Stewart',
-    price: 85.0,
-    condition: 'Like New',
-    imageId: 'book-6',
-    isbn: '978-1285741550',
-  },
-];
+import { books } from '@/lib/books';
 
 export default function DashboardPage() {
   const [searchQuery, setSearchQuery] = useState('');

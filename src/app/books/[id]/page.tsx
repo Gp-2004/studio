@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { AppShell } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
@@ -14,28 +16,16 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Package, User } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
-
-// Mock data for a single book and seller
-const book = {
-  id: '1',
-  title: 'Quantum Physics for Beginners',
-  author: 'Carl J. Pratt',
-  price: 25.0,
-  condition: 'Used - Good',
-  imageId: 'book-1',
-  description:
-    'A comprehensive yet accessible guide to the complex world of quantum physics. This book is perfect for students and enthusiasts alike who want to grasp the fundamental concepts without getting bogged down in heavy mathematics.',
-  edition: '3rd Edition',
-  isbn: '978-0123456789',
-  seller: {
-    name: 'Jane Doe',
-    avatarId: 'user-avatar-2',
-    memberSince: '2023',
-    course: 'Physics Major',
-  },
-};
+import { books } from '@/lib/books';
+import { notFound } from 'next/navigation';
 
 export default function BookDetailPage({ params }: { params: { id: string } }) {
+  const book = books.find((b) => b.id === params.id);
+
+  if (!book) {
+    notFound();
+  }
+
   const bookImage = PlaceHolderImages.find((p) => p.id === book.imageId);
   const sellerAvatar = PlaceHolderImages.find(
     (p) => p.id === book.seller.avatarId
@@ -86,7 +76,7 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
                 className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
                 asChild
               >
-                <Link href="/shipping">
+                <Link href={`/shipping?bookId=${book.id}`}>
                   <Package className="mr-2 h-5 w-5" />
                   Buy & Ship
                 </Link>
