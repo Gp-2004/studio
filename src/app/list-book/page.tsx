@@ -126,7 +126,9 @@ export default function ListBookPage() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="isbn">ISBN</Label>
+                  <Label htmlFor="isbn">
+                    ISBN <span className="text-muted-foreground">(Optional)</span>
+                  </Label>
                   <Input
                     id="isbn"
                     placeholder="e.g., 978-0262033848"
@@ -177,7 +179,9 @@ export default function ListBookPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor="description">
+                  Description <span className="text-muted-foreground">(Optional)</span>
+                </Label>
                 <Textarea
                   id="description"
                   placeholder="Add a brief description of the book, any highlights, notes, etc."
