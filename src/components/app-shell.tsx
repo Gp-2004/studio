@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {
   Book,
   BookMarked,
+  BookPlus,
   Heart,
   Home,
   MessageSquare,
@@ -101,6 +102,14 @@ export function AppShell({ children, onSearchChange }: AppShellProps) {
         </SidebarContent>
         <SidebarFooter>
           <SidebarMenu>
+            <SidebarMenuItem>
+              <Link href="/request-book" className="w-full">
+                <SidebarMenuButton>
+                  <BookPlus />
+                  Request a Book
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
             <SidebarMenuItem>
               <Link href="/list-book" className="w-full">
                 <SidebarMenuButton className="bg-primary text-primary-foreground hover:bg-primary/90">
