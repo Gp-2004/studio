@@ -1,5 +1,7 @@
+
 'use client';
 
+import { useState } from 'react';
 import { AppShell } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,8 +22,42 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { UploadCloud } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { ToastAction } from '@/components/ui/toast';
+import Link from 'next/link';
 
 export default function ListBookPage() {
+  const { toast } = useToast();
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [isbn, setIsbn] = useState('');
+  const [edition, setEdition] = useState('');
+  const [condition, setCondition] = useState('');
+  const [price, setPrice] = useState('');
+  const [description, setDescription] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: 'Book Listed!',
+      description: `Your book "${title}" is now available for others to see.`,
+      action: (
+        <ToastAction altText="View Dashboard" asChild>
+          <Link href="/dashboard">View Dashboard</Link>
+        </ToastAction>
+      ),
+    });
+
+    // Reset form
+    setTitle('');
+    setAuthor('');
+    setIsbn('');
+    setEdition('');
+    setCondition('');
+    setPrice('');
+    setDescription('');
+  };
+
   return (
     <AppShell>
       <div className="max-w-3xl mx-auto">
@@ -36,31 +72,57 @@ export default function ListBookPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="title">Book Title</Label>
-                  <Input id="title" placeholder="e.g., Introduction to Algorithms" />
+                  <Input
+                    id="title"
+                    placeholder="e.g., Introduction to Algorithms"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="author">Author</Label>
-                  <Input id="author" placeholder="e.g., Thomas H. Cormen" />
+                  <Input
+                    id="author"
+                    placeholder="e.g., Thomas H. Cormen"
+                    value={author}
+                    onChange={(e) => setAuthor(e.target.value)}
+                    required
+                  />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="isbn">ISBN</Label>
-                  <Input id="isbn" placeholder="e.g., 978-0262033848" />
+                  <Input
+                    id="isbn"
+                    placeholder="e.g., 978-0262033848"
+                    value={isbn}
+                    onChange={(e) => setIsbn(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="edition">Edition</Label>
-                  <Input id="edition" placeholder="e.g., 3rd Edition" />
+                  <Input
+                    id="edition"
+                    placeholder="e.g., 3rd Edition"
+                    value={edition}
+                    onChange={(e) => setEdition(e.target.value)}
+                  />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="condition">Condition</Label>
-                  <Select>
+                  <Select
+                    onValueChange={setCondition}
+                    value={condition}
+                    required
+                  >
                     <SelectTrigger id="condition">
                       <SelectValue placeholder="Select condition" />
                     </SelectTrigger>
@@ -79,6 +141,9 @@ export default function ListBookPage() {
                     type="number"
                     step="0.01"
                     placeholder="e.g., 45.50"
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    required
                   />
                 </div>
               </div>
@@ -88,6 +153,8 @@ export default function ListBookPage() {
                   id="description"
                   placeholder="Add a brief description of the book, any highlights, notes, etc."
                   rows={4}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
                 />
               </div>
               <div className="space-y-2">
