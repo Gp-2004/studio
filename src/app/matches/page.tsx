@@ -28,7 +28,15 @@ export default function MatchesPage() {
     const fetchMatches = async () => {
       setIsLoading(true);
       try {
-        const result = await findBookMatches({});
+        // This input would be dynamically generated based on the logged-in user
+        // and data from a database in a real application.
+        const result = await findBookMatches({
+          myUserId: 'user-1',
+          myWishlist: [], // This would be fetched from user data
+          myTradeableBooks: [], // This would be fetched from user data
+          allAvailableBooks: [], // This would be fetched from a database
+          allUsers: [], // This would be fetched from a database
+        });
         setMatches(result.matches);
       } catch (error) {
         console.error('Failed to get matches:', error);

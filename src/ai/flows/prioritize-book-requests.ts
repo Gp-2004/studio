@@ -10,7 +10,16 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-const PrioritizeBookRequestsInputSchema = z.object({});
+const RequestSchema = z.object({
+  requesterName: z.string().describe("The name of the student requesting the book."),
+  requestDate: z.string().describe("The date the student requested the book (YYYY-MM-DD)."),
+});
+
+const PrioritizeBookRequestsInputSchema = z.object({
+  bookTitle: z.string().describe("The title of the book in demand."),
+  author: z.string().describe("The author of the book."),
+  requests: z.array(RequestSchema).describe("A list of requests for the book."),
+});
 export type PrioritizeBookRequestsInput = z.infer<
   typeof PrioritizeBookRequestsInputSchema
 >;
@@ -50,12 +59,12 @@ const prompt = ai.definePrompt({
 
   Here is the data for book requests. Do not invent any data.
 
-  Book to manage: "Introduction to Algorithms" by "T. Cormen"
+  Book to manage: "{{bookTitle}}" by "{{author}}"
 
   Requests Received:
-  1. Requester: "Charlie Davis", Request Date: "2024-07-20"
-  2. Requester: "Alice Williams", Request Date: "2024-07-18"
-  3. Requester: "Bob Miller", Request Date: "2024-07-22"
+  {{#each requests}}
+  - Requester: "{{requesterName}}", Request Date: "{{requestDate}}"
+  {{/each}}
 
   Your task is to create a prioritized queue for this book.
   - The student who requested the book earliest gets it first.
@@ -72,8 +81,19 @@ const prioritizeBookRequestsFlow = ai.defineFlow(
     inputSchema: PrioritizeBookRequestsInputSchema,
     outputSchema: PrioritizeBookRequestsOutputSchema,
   },
-  async () => {
-    const { output } = await prompt({});
+  async (input) => {
+     // In a real app, this data would come from a database.
+     // For now, we are simulating it.
+    const MOCK_INPUT = {
+      bookTitle: "Introduction to Algorithms",
+      author: "T. Cormen",
+      requests: [
+        { requesterName: "Charlie Davis", requestDate: "2024-07-20" },
+        { requesterName: "Alice Williams", requestDate: "2024-07-18" },
+        { requesterName: "Bob Miller", requestDate: "2024-07-22" },
+      ]
+    };
+    const { output } = await prompt(MOCK_INPUT);
     return output!;
   }
 );

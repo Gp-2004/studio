@@ -33,7 +33,12 @@ export default function LibraryQueuePage() {
     const fetchQueue = async () => {
       setIsLoading(true);
       try {
-        const result = await prioritizeBookRequests({});
+        // In a real app, this data would be fetched for relevant books.
+        const result = await prioritizeBookRequests({
+          bookTitle: '',
+          author: '',
+          requests: [],
+        });
         setQueues(result.prioritizedQueues);
       } catch (error) {
         console.error('Failed to get library queue:', error);

@@ -31,7 +31,13 @@ const MatchSchema = z.object({
   seller: SellerSchema.describe('The user offering the book.'),
 });
 
-const FindBookMatchesInputSchema = z.object({});
+const FindBookMatchesInputSchema = z.object({
+  myUserId: z.string(),
+  myWishlist: z.array(z.object({ id: z.string(), bookId: z.string(), title: z.string(), author: z.string() })),
+  myTradeableBooks: z.array(BookSchema),
+  allAvailableBooks: z.array(BookSchema.extend({ sellerId: z.string() })),
+  allUsers: z.array(z.object({ id: z.string(), name: z.string(), avatarId: z.string(), wishlistBookIds: z.array(z.string())})),
+});
 export type FindBookMatchesInput = z.infer<typeof FindBookMatchesInputSchema>;
 
 const FindBookMatchesOutputSchema = z.object({
@@ -53,25 +59,34 @@ const prompt = ai.definePrompt({
 
   Here is the relevant data. Do not invent any data.
 
-  My User ID: user-1
+  My User ID: {{myUserId}}
   My Wishlist:
-  - "Introduction to Algorithms" by T. Cormen (ID: wishlist-1, Book ID: 2)
-  - "A Brief History of Time" by Stephen Hawking (ID: wishlist-2, Book ID: 5)
+  {{#each myWishlist}}
+  - "{{title}}" by {{author}} (ID: {{id}}, Book ID: {{bookId}})
+  {{/each}}
 
   My Books available for trade:
-  - "Organic Chemistry" by Paula Yurkanis Bruice (ID: 1, imageId: 'book-1')
+  {{#each myTradeableBooks}}
+  - "{{title}}" by {{author}} (ID: {{id}}, imageId: '{{imageId}}')
+  {{/each}}
 
   All Available Books from other users:
-  1. Book ID: 2, Title: "Introduction to Algorithms", Author: "T. Cormen", imageId: "book-2", Seller ID: user-2 (Jane Doe, avatarId: 'user-avatar-2'). This user's wishlist includes "Organic Chemistry".
-  2. Book ID: 5, Title: "A Brief History of Time", Author: "Stephen Hawking", imageId: "book-5", Seller ID: user-3 (John Smith, avatarId: 'user-avatar-3'). This user does not have a wishlist, they only want to sell.
+  {{#each allAvailableBooks}}
+  - Book ID: {{id}}, Title: "{{title}}", Author: "{{author}}", imageId: "{{imageId}}", Seller ID: {{sellerId}}.
+  {{/each}}
+
+  All Users:
+  {{#each allUsers}}
+    - User ID: {{id}}, Name: {{name}}, Avatar ID: {{avatarId}}. This user's wishlist includes book IDs: {{#each wishlistBookIds}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}.
+  {{/each}}
+
 
   Based on this data, generate matches.
   - A 'trade' match occurs when I want a book they have, and they want a book I have.
   - A 'buy-sell' match occurs when I want a book they have, but they don't want any of my books (or I have no books to trade).
 
-  Your generated output must be a valid JSON object following the provided schema. Ensure all fields are correctly populated based *only* on the data provided above.
-  - For the 'trade' match, 'myBook' should be "Organic Chemistry" and 'theirBook' should be "Introduction to Algorithms".
-  - For the 'buy-sell' match, 'myBook' should be null.
+  Your generated output must be a valid JSON object following the provided schema.
+  - To create a valid match, you must find the seller of the book from the 'All Users' list and use their details.
   `,
 });
 
@@ -81,8 +96,30 @@ const findBookMatchesFlow = ai.defineFlow(
     inputSchema: FindBookMatchesInputSchema,
     outputSchema: FindBookMatchesOutputSchema,
   },
-  async () => {
-    const { output } = await prompt({});
+  async (input) => {
+    // In a real app, this data would come from a database.
+    // For now, we are simulating it.
+    const MOCK_INPUT = {
+      myUserId: 'user-1',
+      myWishlist: [
+        { id: 'wishlist-1', bookId: '2', title: 'Introduction to Algorithms', author: 'T. Cormen' },
+        { id: 'wishlist-2', bookId: '5', title: 'A Brief History of Time', author: 'Stephen Hawking' }
+      ],
+      myTradeableBooks: [
+        { id: '1', title: 'Organic Chemistry', author: 'Paula Yurkanis Bruice', imageId: 'book-1' }
+      ],
+      allAvailableBooks: [
+        { id: '2', title: 'Introduction to Algorithms', author: 'T. Cormen', imageId: 'book-2', sellerId: 'user-2' },
+        { id: '5', title: 'A Brief History of Time', author: 'Stephen Hawking', imageId: 'book-5', sellerId: 'user-3' }
+      ],
+      allUsers: [
+        { id: 'user-1', name: 'Alex Johnson', avatarId: 'user-avatar-1', wishlistBookIds: ['2', '5']},
+        { id: 'user-2', name: 'Jane Doe', avatarId: 'user-avatar-2', wishlistBookIds: ['1']},
+        { id: 'user-3', name: 'John Smith', avatarId: 'user-avatar-3', wishlistBookIds: []}
+      ]
+    };
+
+    const { output } = await prompt(MOCK_INPUT);
     return output!;
   }
 );
