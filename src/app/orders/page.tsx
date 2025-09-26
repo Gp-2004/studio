@@ -13,7 +13,7 @@ import {
   Package,
   CheckCircle,
   Truck,
-  Loader,
+  PackageCheck,
   Home,
 } from 'lucide-react';
 import Image from 'next/image';
@@ -36,7 +36,7 @@ const orders = [
     statusUpdates: [
       { status: 'Delivered', date: 'July 31, 2024', icon: CheckCircle, color: 'text-green-500' },
       { status: 'Out for Delivery', date: 'July 31, 2024', icon: Truck, color: 'text-blue-500' },
-      { status: 'Shipped', date: 'July 29, 2024', icon: Package, color: 'text-primary' },
+      { status: 'Shipped', date: 'July 29, 2024', icon: PackageCheck, color: 'text-primary' },
       { status: 'Order Placed', date: 'July 28, 2024', icon: Home, color: 'text-muted-foreground' },
     ],
   },
@@ -104,11 +104,11 @@ export default function OrdersPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="space-y-4">
+                  <div className="space-y-4 pt-4">
                     <Progress value={order.progress} className="h-2" />
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                       {order.statusUpdates.map((update, index) => (
-                        <div key={index} className={`flex items-start gap-2 ${order.progress >= ((4-index)/4) * 100 ? 'opacity-100' : 'opacity-40'}`}>
+                        <div key={index} className={`flex items-start gap-2 ${order.progress >= ((4-index-1)/3) * 100 ? 'opacity-100' : 'opacity-40'}`}>
                           <update.icon className={`h-6 w-6 mt-1 flex-shrink-0 ${update.color}`} />
                           <div>
                             <p className="font-medium">{update.status}</p>
@@ -127,4 +127,3 @@ export default function OrdersPage() {
     </AppShell>
   );
 }
-
